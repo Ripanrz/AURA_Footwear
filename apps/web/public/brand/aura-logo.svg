@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 112" role="img" aria-labelledby="title desc">
+  <title id="title">AURA Footwear</title>
+  <desc id="desc">A geometric A monogram beside the AURA Footwear wordmark.</desc>
+  <g fill="none" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M18 82 53 17l35 65M33 55h40"/>
+    <path d="M45 82 61 53" stroke="#9A6748"/>
+  </g>
+  <text x="112" y="61" fill="#1A1A1A" font-family="Georgia,serif" font-size="47" letter-spacing="7">AURA</text>
+  <text x="116" y="88" fill="#706B65" font-family="Arial,sans-serif" font-size="11" letter-spacing="6.2">FOOTWEAR</text>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "aura-footwear",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AURA Footwear — editorial footwear storefront with a typed REST API.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace @aura/api",
+    "dev:web": "npm run dev --workspace @aura/web",
+    "build": "npm run build --workspace @aura/api && npm run build --workspace @aura/web",
+    "typecheck": "npm run typecheck --workspace @aura/api && npm run typecheck --workspace @aura/web",
+    "test": "npm run test --workspace @aura/api",
+    "start:api": "npm run start --workspace @aura/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
