@@ -1,4 +1,4 @@
-![AURA Footwear](apps/web/public/brand/aura-banner.svg)
+![AURA Footwear](apps/web/public/brand/aura_footware_banner.png)
 
 <div align="center">
 
