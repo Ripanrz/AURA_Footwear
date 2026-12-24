@@ -159,7 +159,7 @@ function App() {
             <div className="release-pill"><span /> LIMITED RELEASE: THE KINETIC BROGUE</div>
           </div>
           <div className="hero-visual">
-            <img src="https://images.unsplash.com/photo-1614252369475-531a9a?auto=format&fit=crop&q=85&w=1500" alt="AURA hybrid footwear editorial image" />
+            <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&q=85&w=1500" alt="AURA hybrid footwear editorial image" />
             <div className="hero-shade" />
             <div className="annotation annotation-top"><span className="annotation-rule" /><span>Full-Grain<br />Italian Calfskin</span></div>
             <div className="annotation annotation-bottom"><span>Kinetic Cushioned<br />Outsole</span><span className="annotation-rule" /></div>
