@@ -7,7 +7,6 @@ import { QuickViewModal } from "./components/QuickViewModal";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import type { Cart, CheckoutFormData, Order, Product } from "./types";
-import { formatCurrency } from "./utils/format";
 
 const filters = [
   { id: "all", label: "All pieces" },
