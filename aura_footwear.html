@@ -1,522 +1,131 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURA | Premium Sports Footwear</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            black: '#0a0a0a',
-                            dark: '#171717',
-                            gray: '#f5f5f5',
-                            white: '#ffffff',
-                            accent: '#ccff00', // Neon Green Accent
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Smooth Scroll Fade-in Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Image Zoom Hover Effects */
-        .img-hover-zoom {
-            overflow: hidden;
-        }
-        .img-hover-zoom img {
-            transition: transform 0.7s ease;
-        }
-        .img-hover-zoom:hover img {
-            transform: scale(1.08);
-        }
-
-        /* Product Detail Custom Zoom */
-        .product-zoom-container {
-            overflow: hidden;
-            cursor: crosshair;
-        }
-        .product-zoom-container img {
-            transition: transform 0.3s ease;
-            transform-origin: center center;
-        }
-        .product-zoom-container:hover img {
-            transform: scale(1.5);
-        }
-
-        /* Custom selection styling */
-        ::selection {
-            background-color: #ccff00;
-            color: #0a0a0a;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F5F2">
+  <meta name="description" content="AURA Footwear — heritage craft, re-engineered for modern movement. Discover the AURA hybrid collection.">
+  <meta property="og:title" content="AURA Footwear — Heritage Meets Modern Innovation">
+  <meta property="og:description" content="Hand-finished classics. Kinetic performance. Meet the AURA collection.">
+  <meta property="og:type" content="website">
+  <title>AURA Footwear — Heritage Meets Modern Innovation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'], editorial: ['Playfair Display','Georgia','serif'] }, colors: { aura: { paper:'#F7F5F2', ink:'#1A1A1A', cognac:'#9A6748', stone:'#AAA49D', line:'#DDD8D1', muted:'#706B65' } } } } };
+  </script>
+  <style>
+    :root { color-scheme: light; --paper:#F7F5F2; --ink:#1A1A1A; --cognac:#9A6748; --stone:#AAA49D; --line:#DDD8D1; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:6rem; }
+    body { background:var(--paper); color:var(--ink); }
+    ::selection { background:#D9C7B7; color:var(--ink); }
+    .font-editorial { font-family:'Playfair Display', Georgia, serif; }
+    .eyebrow { font-size:.65rem; letter-spacing:.22em; text-transform:uppercase; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.active { opacity:1; transform:translateY(0); }
+    .hero-annotation { opacity:0; animation:annotation-in .9s .35s ease forwards; }
+    @keyframes annotation-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .annotation-line { width:clamp(28px,5vw,68px); height:1px; background:rgba(26,26,26,.65); display:block; }
+    .product-card { display:flex; flex-direction:column; min-width:0; transition:transform .35s ease,box-shadow .35s ease; }
+    .product-card:hover { transform:translateY(-5px); box-shadow:0 18px 38px rgba(26,26,26,.08); }
+    .product-image img { transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+    .product-card:hover .product-image img { transform:scale(1.055); }
+    .icon-button { width:2.5rem;height:2.5rem;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;transition:background .2s ease,color .2s ease; }
+    .icon-button:hover { background:#EEE9E2; }
+    .cart-count { min-width:1.1rem;height:1.1rem;padding:0 .25rem;border-radius:999px;background:var(--ink);color:white;font-size:.62rem;display:grid;place-items:center;position:absolute;right:-.2rem;top:-.15rem; }
+    .quick-view { opacity:0; transform:translateY(5px); transition:opacity .25s ease,transform .25s ease; }
+    .product-card:hover .quick-view,.product-card:focus-within .quick-view { opacity:1;transform:translateY(0); }
+    .filter-tab[aria-pressed="true"] { color:var(--ink);border-color:var(--ink); }
+    .modal-backdrop { background:rgba(20,18,16,.58); }
+    .modal-panel { max-height:min(90vh,720px);overflow:auto; }
+    .focus-ring:focus-visible { outline:2px solid var(--cognac);outline-offset:3px; }
+    @media (max-width:767px) { .quick-view { opacity:1;transform:none; } .hero-annotation { font-size:.58rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; } .reveal { opacity:1;transform:none; } }
+  </style>
 </head>
-<body class="bg-brand-white text-brand-black antialiased font-sans selection:bg-brand-accent selection:text-brand-black">
-
-    <!-- Sticky Navigation -->
-    <header class="fixed w-full top-0 z-50 bg-brand-white/80 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <!-- Logo -->
-            <a href="#" class="text-3xl font-extrabold tracking-tighter uppercase">Aura.</a>
-            
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex space-x-10">
-                <a href="#home" class="text-sm font-semibold text-brand-black hover:text-gray-500 transition-colors">Home</a>
-                <a href="#shop" class="text-sm font-semibold text-gray-500 hover:text-brand-black transition-colors">Shop</a>
-                <a href="#categories" class="text-sm font-semibold text-gray-500 hover:text-brand-black transition-colors">Categories</a>
-                <a href="#story" class="text-sm font-semibold text-gray-500 hover:text-brand-black transition-colors">About</a>
-            </nav>
-
-            <!-- Icons -->
-            <div class="flex items-center space-x-5">
-                <button class="text-brand-black hover:text-gray-500 transition-colors group">
-                    <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                </button>
-                <button class="text-brand-black hover:text-gray-500 transition-colors relative group">
-                    <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                    <span class="absolute -top-2 -right-2 bg-brand-accent text-brand-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="home" class="relative h-screen flex items-center justify-center pt-20">
-        <!-- Background Image -->
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=80&w=2000" alt="Runner in action" class="w-full h-full object-cover object-center">
-            <div class="absolute inset-0 bg-brand-black/40"></div>
-        </div>
-
-        <!-- Hero Content -->
-        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto reveal">
-            <span class="inline-block py-1 px-3 border border-white/30 rounded-full text-white text-xs font-semibold tracking-widest uppercase mb-6 backdrop-blur-sm bg-white/10">
-                New Generation
-            </span>
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white tracking-tighter uppercase mb-6 leading-[0.9]">
-                Defy <br/> Gravity.
-            </h1>
-            <p class="text-lg md:text-xl text-gray-200 mb-10 font-light max-w-xl mx-auto">
-                Engineered for explosive speed and uncompromised comfort. Experience the future of performance footwear.
-            </p>
-            <a href="#shop" class="inline-flex items-center justify-center px-8 py-4 bg-brand-accent text-brand-black font-bold rounded-full hover:bg-white hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(204,255,0,0.3)]">
-                Shop The Collection
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </a>
-        </div>
+<body class="antialiased font-sans">
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-[#F7F5F2]/88 backdrop-blur-md transition-all duration-300">
+    <div class="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12" id="navContainer">
+      <a href="#home" class="flex flex-col leading-none focus-ring" aria-label="AURA Footwear home">
+        <span class="font-editorial text-[1.7rem] tracking-[.13em]">AURA</span><span class="mt-1 text-[.53rem] tracking-[.28em]">FOOTWEAR</span>
+      </a>
+      <nav class="hidden items-center gap-9 md:flex" aria-label="Primary navigation">
+        <a href="#collection" class="eyebrow text-aura-muted transition hover:text-aura-ink">Collection</a>
+        <a href="#craft" class="eyebrow text-aura-muted transition hover:text-aura-ink">Our craft</a>
+        <a href="#promise" class="eyebrow text-aura-muted transition hover:text-aura-ink">The AURA standard</a>
+      </nav>
+      <div class="flex items-center gap-1 sm:gap-2">
+        <button class="icon-button focus-ring" type="button" aria-label="Search products" data-search-trigger><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <button class="icon-button focus-ring hidden sm:inline-flex" type="button" aria-label="Wishlist" data-wishlist><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button>
+        <button class="icon-button focus-ring relative" type="button" aria-label="Shopping cart, 0 items" data-cart-trigger><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count" data-cart-count aria-live="polite">0</span></button>
+        <button class="icon-button focus-ring hidden sm:inline-flex" type="button" aria-label="Account"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-3.5 3.3-5.3 7.5-5.3s6.7 1.8 7.5 5.3"/></svg></button>
+        <button id="menuToggle" class="icon-button focus-ring md:hidden" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="hidden border-t border-aura-line bg-aura-paper px-6 py-5 md:hidden" aria-label="Mobile navigation"><a class="block py-3 eyebrow" href="#collection">Collection</a><a class="block py-3 eyebrow" href="#craft">Our craft</a><a class="block py-3 eyebrow" href="#promise">The AURA standard</a></nav>
+  </header>
+  <main>
+    <section id="home" class="relative mx-auto grid min-h-[760px] max-w-[1600px] grid-cols-1 items-center gap-8 px-5 pb-16 pt-32 sm:px-8 md:min-h-[790px] md:px-12 lg:grid-cols-[.88fr_1.12fr] lg:gap-2 lg:px-16 lg:pb-20 lg:pt-28">
+      <div class="relative z-10 order-2 max-w-[650px] lg:order-1 lg:py-12">
+        <p class="eyebrow mb-7 flex items-center gap-3 text-aura-cognac"><span class="h-px w-10 bg-aura-cognac"></span> The AURA design language · Est. 2026</p>
+        <h1 class="font-editorial text-[clamp(3.15rem,6.2vw,6.4rem)] leading-[.98] tracking-[-.045em]">WHERE HERITAGE<br>MEETS MODERN<br><em class="font-normal text-aura-cognac">INNOVATION.</em></h1>
+        <p class="mt-8 max-w-[440px] text-[.95rem] leading-7 text-aura-muted">Classic forms, considered materials, and a new language of movement. Footwear shaped by the past, engineered for what comes next.</p>
+        <div class="mt-9 flex flex-wrap items-center gap-4"><a href="#collection" class="inline-flex min-h-12 items-center gap-6 bg-aura-ink px-6 text-[.7rem] font-semibold uppercase tracking-[.16em] text-white transition hover:bg-aura-cognac focus-ring">Explore the collection <span aria-hidden="true">↗</span></a><span class="eyebrow text-aura-muted">01 — 03 / New hybrids</span></div>
+        <div class="mt-10 inline-flex items-center gap-3 rounded-full border border-aura-stone/70 px-4 py-2.5 text-[.62rem] font-medium tracking-[.15em] text-aura-ink"><span class="h-1.5 w-1.5 rounded-full bg-aura-cognac"></span> LIMITED RELEASE: THE KINETIC BROGUE</div>
+      </div>
+      <div class="relative order-1 min-h-[420px] overflow-hidden bg-[#E9E4DD] md:min-h-[560px] lg:order-2 lg:min-h-[670px]">
+        <img src="https://images.unsplash.com/photo-1614252369475-531a9a?auto=format&fit=crop&q=85&w=1400" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=85&w=1400'" alt="Sculptural leather footwear detail" class="absolute inset-0 h-full w-full object-cover object-center" loading="eager">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-white/10"></div>
+        <div class="hero-annotation absolute left-[5%] top-[15%] flex items-center gap-3 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,.55)] sm:left-[8%]"><span class="annotation-line bg-white/80"></span><span class="max-w-[150px] text-[.65rem] font-medium leading-4 tracking-[.08em]">Full-Grain<br>Italian Calfskin</span></div>
+        <div class="hero-annotation absolute bottom-[17%] right-[5%] flex items-center gap-3 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,.55)] sm:right-[8%]"><span class="max-w-[150px] text-right text-[.65rem] font-medium leading-4 tracking-[.08em]">Kinetic Cushioned<br>Outsole</span><span class="annotation-line bg-white/80"></span></div>
+        <span class="absolute bottom-5 left-5 text-[.58rem] tracking-[.2em] text-white/85">AURA / MATERIAL STUDY 001</span>
+      </div>
+      <div class="absolute bottom-5 left-5 hidden items-center gap-4 lg:flex"><span class="eyebrow text-aura-stone">Scroll to discover</span><span class="h-px w-16 bg-aura-stone"></span></div>
     </section>
-
-    <!-- Categories Section -->
-    <section id="categories" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Category: Running -->
-                <a href="#" class="group relative h-[400px] rounded-2xl overflow-hidden img-hover-zoom reveal delay-100 block">
-                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=800" alt="Running Shoes" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-brand-black/20 to-transparent"></div>
-                    <div class="absolute bottom-8 left-8">
-                        <span class="text-brand-accent text-xs font-bold tracking-widest uppercase mb-2 block">Category</span>
-                        <h3 class="text-3xl font-bold text-white group-hover:text-brand-accent transition-colors">Running</h3>
-                    </div>
-                </a>
-                
-                <!-- Category: Training -->
-                <a href="#" class="group relative h-[400px] rounded-2xl overflow-hidden img-hover-zoom reveal delay-200 block">
-                    <img src="https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&q=80&w=800" alt="Training Shoes" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-brand-black/20 to-transparent"></div>
-                    <div class="absolute bottom-8 left-8">
-                        <span class="text-brand-accent text-xs font-bold tracking-widest uppercase mb-2 block">Category</span>
-                        <h3 class="text-3xl font-bold text-white group-hover:text-brand-accent transition-colors">Training</h3>
-                    </div>
-                </a>
-
-                <!-- Category: Lifestyle -->
-                <a href="#" class="group relative h-[400px] rounded-2xl overflow-hidden img-hover-zoom reveal delay-300 block">
-                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&q=80&w=800" alt="Lifestyle Shoes" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-brand-black/20 to-transparent"></div>
-                    <div class="absolute bottom-8 left-8">
-                        <span class="text-brand-accent text-xs font-bold tracking-widest uppercase mb-2 block">Category</span>
-                        <h3 class="text-3xl font-bold text-white group-hover:text-brand-accent transition-colors">Lifestyle</h3>
-                    </div>
-                </a>
-            </div>
-        </div>
+    <section id="collection" class="bg-[#EEEAE4] py-20 sm:py-28">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div class="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end reveal"><div><p class="eyebrow mb-4 text-aura-cognac">Designed in contrast / Made to move</p><h2 class="font-editorial text-4xl leading-tight sm:text-5xl">NEW HYBRIDS <span class="text-aura-stone">//</span><br class="sm:hidden"> THE AURA COLLECTION</h2><p class="mt-4 max-w-lg text-sm leading-6 text-aura-muted">Three expressions of a single idea: timeless craft should never stand still.</p></div><a href="#collection-grid" id="viewAll" class="inline-flex items-center gap-4 self-start border-b border-aura-ink pb-2 text-[.68rem] font-semibold uppercase tracking-[.16em] transition hover:text-aura-cognac md:self-auto">View all pieces <span aria-hidden="true">↗</span></a></div>
+        <div class="mb-8 flex flex-wrap items-center gap-3" role="group" aria-label="Filter collection"><button class="filter-tab border-b border-aura-ink px-1 py-2 text-[.65rem] font-semibold uppercase tracking-[.16em] text-aura-ink" data-filter="all" aria-pressed="true">All pieces <span class="ml-1 text-aura-stone">03</span></button><button class="filter-tab border-b border-transparent px-1 py-2 text-[.65rem] font-semibold uppercase tracking-[.16em] text-aura-muted transition hover:text-aura-ink" data-filter="heritage" aria-pressed="false">Heritage</button><button class="filter-tab border-b border-transparent px-1 py-2 text-[.65rem] font-semibold uppercase tracking-[.16em] text-aura-muted transition hover:text-aura-ink" data-filter="performance" aria-pressed="false">Performance</button></div>
+        <div id="collection-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <article class="product-card group reveal bg-aura-paper p-4 sm:p-5" data-category="heritage performance" data-product-id="hybrid-derby" data-name="The Hybrid Derby" data-price="285"><div class="product-image relative mb-6 flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#E6E0D8]"><span class="absolute left-4 top-4 z-10 eyebrow text-aura-cognac">New hybrid</span><img src="https://images.unsplash.com/photo-1614252369475-531a9a?auto=format&fit=crop&q=85&w=900" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1614252369475-531a9a?auto=format&fit=crop&q=85&w=900'" alt="The Hybrid Derby shoe" class="h-full w-full object-cover" loading="lazy"><button class="quick-view absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-aura-paper text-aura-ink shadow-lg focus-ring" type="button" data-quick-view aria-label="Quick view The Hybrid Derby"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></div><div class="flex flex-1 flex-col"><p class="eyebrow mb-2 text-aura-stone">01 / THE HYBRID DERBY</p><h3 class="font-editorial text-2xl">The Hybrid Derby</h3><p class="mt-3 min-h-[3.5rem] text-sm leading-6 text-aura-muted">Hand-finished full-grain leather derby engineered with a sporty performance sole.</p><div class="mt-auto flex items-center justify-between border-t border-aura-line pt-5"><span class="text-sm font-semibold">$285</span><button class="add-to-cart border border-aura-ink px-4 py-2.5 text-[.62rem] font-semibold uppercase tracking-[.14em] transition hover:bg-aura-ink hover:text-white focus-ring" type="button" data-add>Add to cart +</button></div></div></article>
+          <article class="product-card group reveal bg-aura-paper p-4 sm:p-5" data-category="heritage" data-product-id="tech-loafer" data-name="The Tech Loafer" data-price="260"><div class="product-image relative mb-6 flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#DDD8D0]"><span class="absolute left-4 top-4 z-10 eyebrow text-aura-cognac">Modern classic</span><img src="https://images.unsplash.com/photo-1531310197839-ccf54634509e?auto=format&fit=crop&q=85&w=900" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1614252369475-531a9a?auto=format&fit=crop&q=85&w=900'" alt="The Tech Loafer shoe" class="h-full w-full object-cover" loading="lazy"><button class="quick-view absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-aura-paper text-aura-ink shadow-lg focus-ring" type="button" data-quick-view aria-label="Quick view The Tech Loafer"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></div><div class="flex flex-1 flex-col"><p class="eyebrow mb-2 text-aura-stone">02 / THE TECH LOAFER</p><h3 class="font-editorial text-2xl">The Tech Loafer</h3><p class="mt-3 min-h-[3.5rem] text-sm leading-6 text-aura-muted">Classic suede loafer upgraded with an ultra-light contemporary lug sole.</p><div class="mt-auto flex items-center justify-between border-t border-aura-line pt-5"><span class="text-sm font-semibold">$260</span><button class="add-to-cart border border-aura-ink px-4 py-2.5 text-[.62rem] font-semibold uppercase tracking-[.14em] transition hover:bg-aura-ink hover:text-white focus-ring" type="button" data-add>Add to cart +</button></div></div></article>
+          <article class="product-card group reveal bg-aura-paper p-4 sm:p-5" data-category="performance heritage" data-product-id="kinetic-brogue" data-name="The Future Sneaker-Brogue" data-price="310"><div class="product-image relative mb-6 flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#E4DED5]"><span class="absolute left-4 top-4 z-10 eyebrow text-aura-cognac">Limited release</span><img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&q=85&w=900" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&q=85&w=900'" alt="The Future Sneaker-Brogue shoe" class="h-full w-full object-cover" loading="lazy"><button class="quick-view absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-aura-paper text-aura-ink shadow-lg focus-ring" type="button" data-quick-view aria-label="Quick view The Future Sneaker-Brogue"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></div><div class="flex flex-1 flex-col"><p class="eyebrow mb-2 text-aura-stone">03 / THE FUTURE SNEAKER-BROGUE</p><h3 class="font-editorial text-2xl">The Future Sneaker-Brogue</h3><p class="mt-3 min-h-[3.5rem] text-sm leading-6 text-aura-muted">Wingtip-inspired brogue upper fused with a responsive running outsole.</p><div class="mt-auto flex items-center justify-between border-t border-aura-line pt-5"><span class="text-sm font-semibold">$310</span><button class="add-to-cart border border-aura-ink px-4 py-2.5 text-[.62rem] font-semibold uppercase tracking-[.14em] transition hover:bg-aura-ink hover:text-white focus-ring" type="button" data-add>Add to cart +</button></div></div></article>
+        </div><p class="mt-8 text-center text-[.62rem] tracking-[.14em] text-aura-stone">CRAFTED WITH INTENTION · DESIGNED TO GO FURTHER</p>
+      </div>
     </section>
-
-    <!-- Featured Products -->
-    <section id="shop" class="py-24 bg-brand-gray">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex justify-between items-end mb-12 reveal">
-                <div>
-                    <h2 class="text-4xl font-extrabold tracking-tighter mb-2">Featured Drops</h2>
-                    <p class="text-gray-500 font-medium">The latest innovation in sportswear.</p>
-                </div>
-                <a href="#" class="hidden md:inline-flex items-center text-sm font-bold border-b-2 border-brand-black pb-1 hover:text-gray-500 hover:border-gray-500 transition-colors">
-                    View All Products
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Product Card 1 -->
-                <div class="group cursor-pointer reveal delay-100">
-                    <div class="bg-white rounded-2xl p-8 mb-4 relative flex items-center justify-center h-72 img-hover-zoom">
-                        <span class="absolute top-4 left-4 bg-brand-black text-white text-[10px] font-bold uppercase tracking-widest py-1 px-2 rounded">New</span>
-                        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&q=80&w=600" alt="Aura Velocity" class="w-full object-contain -rotate-12 group-hover:rotate-0 transition-transform duration-500">
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h3 class="text-lg font-bold text-brand-black">Aura Velocity</h3>
-                            <p class="text-gray-500 text-sm">Men's Running</p>
-                        </div>
-                        <span class="font-bold text-brand-black">$180</span>
-                    </div>
-                </div>
-
-                <!-- Product Card 2 -->
-                <div class="group cursor-pointer reveal delay-200">
-                    <div class="bg-white rounded-2xl p-8 mb-4 relative flex items-center justify-center h-72 img-hover-zoom">
-                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600" alt="Aura React" class="w-full object-contain -rotate-12 group-hover:rotate-0 transition-transform duration-500">
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h3 class="text-lg font-bold text-brand-black">Aura React Red</h3>
-                            <p class="text-gray-500 text-sm">Unisex Training</p>
-                        </div>
-                        <span class="font-bold text-brand-black">$150</span>
-                    </div>
-                </div>
-
-                <!-- Product Card 3 -->
-                <div class="group cursor-pointer reveal delay-300">
-                    <div class="bg-white rounded-2xl p-8 mb-4 relative flex items-center justify-center h-72 img-hover-zoom">
-                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=600" alt="Aura Elevate" class="w-full object-contain -rotate-12 group-hover:rotate-0 transition-transform duration-500">
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h3 class="text-lg font-bold text-brand-black">Aura Elevate</h3>
-                            <p class="text-gray-500 text-sm">Lifestyle</p>
-                        </div>
-                        <span class="font-bold text-brand-black">$130</span>
-                    </div>
-                </div>
-
-                <!-- Product Card 4 -->
-                <div class="group cursor-pointer reveal delay-400">
-                    <div class="bg-white rounded-2xl p-8 mb-4 relative flex items-center justify-center h-72 img-hover-zoom">
-                        <span class="absolute top-4 left-4 bg-brand-accent text-brand-black text-[10px] font-bold uppercase tracking-widest py-1 px-2 rounded">Bestseller</span>
-                        <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&q=80&w=600" alt="Aura Phantom" class="w-full object-contain -rotate-12 group-hover:rotate-0 transition-transform duration-500">
-                    </div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h3 class="text-lg font-bold text-brand-black">Aura Phantom</h3>
-                            <p class="text-gray-500 text-sm">Women's Running</p>
-                        </div>
-                        <span class="font-bold text-brand-black">$190</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Product Detail / Spotlight Section -->
-    <section class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-6 reveal">
-            <div class="flex flex-col lg:flex-row gap-16 items-center">
-                
-                <!-- Left: Large Product Image with Custom Zoom -->
-                <div class="w-full lg:w-1/2">
-                    <div class="bg-brand-gray rounded-3xl p-12 h-[500px] flex items-center justify-center product-zoom-container" id="zoomArea">
-                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=1000" alt="Aura React Pro" id="zoomImg" class="w-full max-w-md object-contain drop-shadow-2xl">
-                    </div>
-                    <p class="text-center text-xs text-gray-400 mt-4 font-medium flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
-                        Hover over image to zoom
-                    </p>
-                </div>
-
-                <!-- Right: Product Details -->
-                <div class="w-full lg:w-1/2">
-                    <span class="text-brand-accent font-bold text-sm tracking-widest uppercase mb-2 block">Product Spotlight</span>
-                    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tighter mb-4">Aura React Pro</h2>
-                    
-                    <div class="flex items-center gap-4 mb-6">
-                        <span class="text-2xl font-bold text-brand-black">$195.00</span>
-                        <div class="flex items-center text-brand-accent">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                            <span class="text-sm text-gray-500 ml-2 font-medium">(128 Reviews)</span>
-                        </div>
-                    </div>
-
-                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">
-                        Designed for the elite runner. The React Pro features our most responsive hyper-foam midsole, delivering maximum energy return. The engineered mesh upper provides breathability while locking your foot in for an ultra-secure fit.
-                    </p>
-
-                    <!-- Size Selection -->
-                    <div class="mb-8">
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="font-bold text-sm text-brand-black">Select Size (US Men)</span>
-                            <span class="text-sm font-bold text-green-500 flex items-center">
-                                <span class="w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
-                                In Stock
-                            </span>
-                        </div>
-                        <div class="grid grid-cols-4 sm:grid-cols-5 gap-3" id="sizeSelector">
-                            <button class="size-btn border border-gray-300 py-3 rounded-xl font-medium hover:border-brand-black transition-colors focus:outline-none">8</button>
-                            <button class="size-btn border border-gray-300 py-3 rounded-xl font-medium hover:border-brand-black transition-colors focus:outline-none">8.5</button>
-                            <button class="size-btn border border-gray-300 py-3 rounded-xl font-medium hover:border-brand-black transition-colors focus:outline-none">9</button>
-                            <button class="size-btn border border-gray-300 py-3 rounded-xl font-medium hover:border-brand-black transition-colors focus:outline-none">9.5</button>
-                            <button class="size-btn border-2 border-brand-black bg-brand-black text-white py-3 rounded-xl font-bold transition-colors focus:outline-none">10</button>
-                            <button class="size-btn border border-gray-300 py-3 rounded-xl font-medium hover:border-brand-black transition-colors focus:outline-none">10.5</button>
-                            <button class="size-btn border border-gray-300 py-3 rounded-xl font-medium hover:border-brand-black transition-colors focus:outline-none">11</button>
-                            <button class="size-btn border border-gray-300 py-3 rounded-xl font-medium opacity-40 cursor-not-allowed bg-gray-50 line-through">11.5</button>
-                            <button class="size-btn border border-gray-300 py-3 rounded-xl font-medium hover:border-brand-black transition-colors focus:outline-none">12</button>
-                        </div>
-                    </div>
-
-                    <!-- Action Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <button class="flex-1 py-4 px-6 border-2 border-brand-black text-brand-black font-bold rounded-full hover:bg-brand-gray transition-colors flex items-center justify-center group">
-                            <svg class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                            Add to Cart
-                        </button>
-                        <button class="flex-1 py-4 px-6 bg-brand-black text-white font-bold rounded-full hover:bg-gray-800 transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:-translate-y-1">
-                            Buy It Now
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Brand Story -->
-    <section id="story" class="py-32 bg-brand-black text-white relative overflow-hidden">
-        <!-- Abstract shape background -->
-        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-dark to-transparent z-0"></div>
-        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
-            <svg class="w-12 h-12 text-brand-accent mx-auto mb-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-            <h2 class="text-4xl md:text-6xl font-extrabold tracking-tighter mb-8 leading-tight">
-                Stripped to the core.<br/>
-                <span class="text-brand-accent">Built for the podium.</span>
-            </h2>
-            <p class="text-xl text-gray-400 font-light leading-relaxed max-w-2xl mx-auto">
-                We believe in the power of minimalism. By removing unnecessary layers, we bring you closer to the ground, closer to your goals, and closer to unlocking your ultimate potential. Performance, comfort, and innovation—without the clutter.
-            </p>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="py-24 bg-brand-gray">
-        <div class="max-w-7xl mx-auto px-6 reveal">
-            <h2 class="text-3xl font-extrabold tracking-tighter text-center mb-16">Athlete Tested & Approved</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Review 1 -->
-                <div class="bg-white p-8 rounded-2xl hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex text-brand-accent mb-6 gap-1">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                    </div>
-                    <p class="text-brand-black mb-6 font-medium leading-relaxed text-lg">"The cleanest design I've ever worn. The transition from heel to toe is flawless. It literally feels like wearing nothing on race day."</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">SJ</div>
-                        <div>
-                            <p class="text-sm font-bold text-brand-black">Sarah Jenkins</p>
-                            <p class="text-xs text-gray-500">Pro Marathoner</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Review 2 -->
-                <div class="bg-white p-8 rounded-2xl hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex text-brand-accent mb-6 gap-1">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                    </div>
-                    <p class="text-brand-black mb-6 font-medium leading-relaxed text-lg">"Incredible energy return without the bulky, maximalist aesthetic of other brands. Perfectly balanced for HIIT and lifting."</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">MT</div>
-                        <div>
-                            <p class="text-sm font-bold text-brand-black">Marcus Torres</p>
-                            <p class="text-xs text-gray-500">CrossFit Athlete</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Review 3 -->
-                <div class="bg-white p-8 rounded-2xl hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex text-brand-accent mb-6 gap-1">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                    </div>
-                    <p class="text-brand-black mb-6 font-medium leading-relaxed text-lg">"Finally, a performance shoe that looks just as good in the streets as it does on the track. Unbelievable comfort and style."</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500">ER</div>
-                        <div>
-                            <p class="text-sm font-bold text-brand-black">Elena Rodriguez</p>
-                            <p class="text-xs text-gray-500">Daily Runner</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Minimal Footer -->
-    <footer class="bg-white pt-20 pb-10 border-t border-gray-100">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-            <!-- Brand -->
-            <div>
-                <a href="#" class="text-3xl font-extrabold tracking-tighter uppercase mb-6 block">Aura.</a>
-                <p class="text-gray-500 text-sm mb-6 max-w-xs">Performance redefined. Minimalist design for maximum output.</p>
-                <div class="flex space-x-4 text-brand-black">
-                    <!-- Social SVGs -->
-                    <a href="#" class="hover:text-brand-accent transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
-                    <a href="#" class="hover:text-brand-accent transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-                </div>
-            </div>
-
-            <!-- Shop -->
-            <div>
-                <h4 class="font-bold mb-6 text-brand-black">Shop</h4>
-                <ul class="space-y-4 text-sm text-gray-500">
-                    <li><a href="#" class="hover:text-brand-black transition-colors">Mens Footwear</a></li>
-                    <li><a href="#" class="hover:text-brand-black transition-colors">Womens Footwear</a></li>
-                    <li><a href="#" class="hover:text-brand-black transition-colors">New Arrivals</a></li>
-                    <li><a href="#" class="hover:text-brand-black transition-colors">Bestsellers</a></li>
-                </ul>
-            </div>
-
-            <!-- Support -->
-            <div>
-                <h4 class="font-bold mb-6 text-brand-black">Support</h4>
-                <ul class="space-y-4 text-sm text-gray-500">
-                    <li><a href="#" class="hover:text-brand-black transition-colors">Help Center / FAQ</a></li>
-                    <li><a href="#" class="hover:text-brand-black transition-colors">Shipping & Returns</a></li>
-                    <li><a href="#" class="hover:text-brand-black transition-colors">Track Order</a></li>
-                    <li><a href="#" class="hover:text-brand-black transition-colors">Contact Us</a></li>
-                </ul>
-            </div>
-
-            <!-- Newsletter -->
-            <div>
-                <h4 class="font-bold mb-6 text-brand-black">Stay Updated</h4>
-                <p class="text-gray-500 text-sm mb-4">Sign up for exclusive drops and news.</p>
-                <form class="flex">
-                    <input type="email" placeholder="Email Address" class="w-full bg-brand-gray px-4 py-3 rounded-l-xl text-sm focus:outline-none focus:ring-1 focus:ring-brand-black">
-                    <button type="submit" class="bg-brand-black text-white px-5 py-3 rounded-r-xl font-bold hover:bg-gray-800 transition-colors">→</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-6 border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
-            <p>&copy; 2026 AURA Footwear. All rights reserved.</p>
-            <div class="flex space-x-6 mt-4 md:mt-0">
-                <a href="#" class="hover:text-brand-black transition-colors">Privacy Policy</a>
-                <a href="#" class="hover:text-brand-black transition-colors">Terms of Service</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Interactive JavaScript -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. Scroll Fade-In Animation Observer
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target); // Run once
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.reveal').forEach((el) => {
-                observer.observe(el);
-            });
-
-            // 2. Custom Image Zoom Logic for Product Page
-            const zoomArea = document.getElementById('zoomArea');
-            const zoomImg = document.getElementById('zoomImg');
-
-            zoomArea.addEventListener('mousemove', (e) => {
-                const { left, top, width, height } = zoomArea.getBoundingClientRect();
-                const x = (e.clientX - left) / width * 100;
-                const y = (e.clientY - top) / height * 100;
-                
-                zoomImg.style.transformOrigin = `${x}% ${y}%`;
-            });
-
-            // 3. Size Selector Logic
-            const sizeBtns = document.querySelectorAll('.size-btn');
-            sizeBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    // Ignore disabled/out of stock buttons
-                    if (btn.classList.contains('cursor-not-allowed')) return;
-
-                    // Reset all
-                    sizeBtns.forEach(b => {
-                        if (!b.classList.contains('cursor-not-allowed')) {
-                            b.classList.remove('border-2', 'border-brand-black', 'bg-brand-black', 'text-white');
-                            b.classList.add('border-gray-300', 'text-brand-black');
-                        }
-                    });
-
-                    // Set active
-                    btn.classList.remove('border-gray-300', 'text-brand-black');
-                    btn.classList.add('border-2', 'border-brand-black', 'bg-brand-black', 'text-white');
-                });
-            });
-
-            // 4. Navbar shrink on scroll
-            const navbar = document.getElementById('navbar');
-            const navContainer = navbar.querySelector('.max-w-7xl');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('py-0', 'shadow-sm');
-                    navContainer?.classList.replace('h-20', 'h-16');
-                } else {
-                    navbar.classList.remove('py-0', 'shadow-sm');
-                    navContainer?.classList.replace('h-16', 'h-20');
-                }
-            });
-        });
-    </script>
+    <section id="craft" class="grid grid-cols-1 bg-aura-paper lg:grid-cols-2"><div class="relative min-h-[420px] overflow-hidden bg-[#D9D0C6] lg:min-h-[650px]"><img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&q=85&w=1200" alt="Leather footwear craftsmanship" class="absolute inset-0 h-full w-full object-cover" loading="lazy"></div><div class="flex items-center px-7 py-20 sm:px-12 lg:px-20"><div class="max-w-xl reveal"><p class="eyebrow mb-5 text-aura-cognac">A dialogue between two worlds</p><h2 class="font-editorial text-4xl leading-[1.12] sm:text-5xl">The soul of a classic.<br><em class="font-normal text-aura-cognac">The pace of tomorrow.</em></h2><p class="mt-7 text-sm leading-7 text-aura-muted">We begin with forms that have earned their place in the wardrobe: the derby, the loafer, the brogue. Then we question what they can become. Thoughtful materials meet responsive construction, bringing familiar silhouettes into a more kinetic future.</p><a href="#promise" class="mt-9 inline-flex items-center gap-4 border-b border-aura-ink pb-2 text-[.67rem] font-semibold uppercase tracking-[.15em] hover:text-aura-cognac">Discover our principles <span>↗</span></a></div></div></section>
+    <section id="promise" class="border-y border-aura-line bg-[#EAE5DE] py-14 sm:py-16"><div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-9 px-6 sm:grid-cols-3 sm:gap-6 sm:px-8 lg:px-12"><div class="flex items-center justify-center gap-4 sm:justify-start"><svg viewBox="0 0 32 32" class="h-8 w-8 shrink-0 text-aura-cognac" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 25h22M8 25V12l8-6 8 6v13M12 25v-8h8v8M4 12l12-9 12 9"/></svg><div><p class="text-[.66rem] font-semibold uppercase tracking-[.13em]">Handcrafted in Italy</p><p class="mt-1 text-xs text-aura-muted">A human touch in every detail</p></div></div><div class="flex items-center justify-center gap-4 sm:justify-center"><svg viewBox="0 0 32 32" class="h-8 w-8 shrink-0 text-aura-cognac" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 19c5-8 8-8 12-3s7 5 12-3M4 24c5-8 8-8 12-3s7 5 12-3M4 14c5-8 8-8 12-3s7 5 12-3"/></svg><div><p class="text-[.66rem] font-semibold uppercase tracking-[.13em]">Dual-Density Cushioning</p><p class="mt-1 text-xs text-aura-muted">Balanced comfort in every stride</p></div></div><div class="flex items-center justify-center gap-4 sm:justify-end"><svg viewBox="0 0 32 32" class="h-8 w-8 shrink-0 text-aura-cognac" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 3 26 7v8c0 7-4.5 11.5-10 14-5.5-2.5-10-7-10-14V7l10-4Z"/><path d="m11 16 3.3 3.3L21 12"/></svg><div><p class="text-[.66rem] font-semibold uppercase tracking-[.13em]">Lifetime Craft Guarantee</p><p class="mt-1 text-xs text-aura-muted">Made to be kept, not replaced</p></div></div></div></section>
+  </main>
+  <footer class="bg-aura-ink pb-8 pt-16 text-white"><div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 pb-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:px-12"><div><a href="#home" class="inline-flex flex-col leading-none" aria-label="AURA Footwear home"><span class="font-editorial text-3xl tracking-[.13em]">AURA</span><span class="mt-1 text-[.55rem] tracking-[.3em] text-white/60">FOOTWEAR</span></a><p class="mt-6 max-w-xs text-sm leading-6 text-white/55">Heritage craft, reimagined for modern movement. Considered by design. Made to move.</p></div><div><p class="eyebrow mb-5 text-white/45">Explore</p><a href="#collection" class="mb-3 block text-sm text-white/75 transition hover:text-white">The collection</a><a href="#craft" class="mb-3 block text-sm text-white/75 transition hover:text-white">Our craft</a><a href="#promise" class="block text-sm text-white/75 transition hover:text-white">AURA standard</a></div><div><p class="eyebrow mb-5 text-white/45">Client care</p><a href="#" class="mb-3 block text-sm text-white/75 transition hover:text-white">Shipping & returns</a><a href="#" class="mb-3 block text-sm text-white/75 transition hover:text-white">Care guide</a><a href="mailto:care@aurafootwear.example" class="block text-sm text-white/75 transition hover:text-white">Contact the atelier</a></div><div><p class="eyebrow mb-5 text-white/45">Letters from AURA</p><p class="mb-4 text-sm leading-6 text-white/55">New releases, material notes, and stories from the workshop.</p><form id="newsletterForm" class="flex border-b border-white/35"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" required type="email" placeholder="Your email address" class="min-w-0 flex-1 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/40"><button class="px-3 text-sm transition hover:text-aura-cognac focus-ring" aria-label="Subscribe to newsletter" type="submit">↗</button></form><p id="newsletterMessage" class="mt-2 min-h-4 text-xs text-white/50" aria-live="polite"></p></div></div><div class="mx-auto flex max-w-[1440px] flex-col gap-3 border-t border-white/15 px-6 pt-6 text-[.62rem] tracking-[.08em] text-white/40 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12"><p>© 2026 AURA Footwear. All rights reserved.</p><div class="flex gap-6"><a href="#" class="hover:text-white">Privacy</a><a href="#" class="hover:text-white">Terms</a><span>Designed with intention.</span></div></div></footer>
+  <div id="quickViewModal" class="modal-backdrop fixed inset-0 z-[70] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"><div class="modal-panel relative w-full max-w-2xl bg-aura-paper p-6 shadow-2xl sm:p-9"><button id="closeQuickView" class="absolute right-4 top-4 icon-button focus-ring" aria-label="Close quick view" type="button"><span class="text-2xl">×</span></button><p class="eyebrow mb-3 text-aura-cognac">AURA / Product details</p><h2 id="quickViewTitle" class="font-editorial text-3xl"></h2><p id="quickViewDescription" class="mt-4 max-w-lg text-sm leading-6 text-aura-muted"></p><div class="mt-7 flex items-center justify-between border-t border-aura-line pt-5"><span id="quickViewPrice" class="font-semibold"></span><button id="quickViewAdd" class="bg-aura-ink px-6 py-3 text-[.65rem] font-semibold uppercase tracking-[.15em] text-white hover:bg-aura-cognac focus-ring" type="button">Add to cart +</button></div></div></div>
+  <div id="cartNotice" class="fixed bottom-5 right-5 z-[80] translate-y-4 rounded-sm bg-aura-ink px-5 py-3 text-sm text-white opacity-0 shadow-xl transition duration-300" role="status" aria-live="polite">Added to your bag.</div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealItems = $$('.reveal');
+      if ('IntersectionObserver' in window && !reducedMotion) { const observer = new IntersectionObserver((entries, obs) => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); obs.unobserve(entry.target); } }), { threshold:0.12 }); revealItems.forEach(item => observer.observe(item)); } else revealItems.forEach(item => item.classList.add('active'));
+      const navbar = $('#navbar'); const updateHeader = () => { navbar.classList.toggle('shadow-[0_8px_24px_rgba(26,26,26,.06)]', window.scrollY > 16); navbar.classList.toggle('border-aura-line/70', window.scrollY > 16); }; updateHeader(); window.addEventListener('scroll', updateHeader, { passive:true });
+      const menuToggle = $('#menuToggle'), mobileMenu = $('#mobileMenu'); menuToggle.addEventListener('click', () => { const isOpen = menuToggle.getAttribute('aria-expanded') === 'true'; menuToggle.setAttribute('aria-expanded', String(!isOpen)); menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu'); mobileMenu.classList.toggle('hidden', isOpen); });
+      $$('#mobileMenu a').forEach(link => link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuToggle.setAttribute('aria-expanded','false'); menuToggle.setAttribute('aria-label','Open navigation menu'); }));
+      const cards = $$('.product-card'); $$('.filter-tab').forEach(tab => tab.addEventListener('click', () => { const filter = tab.dataset.filter; $$('.filter-tab').forEach(item => item.setAttribute('aria-pressed', String(item === tab))); cards.forEach(card => { card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter); }); }));
+      $('#viewAll').addEventListener('click', event => { event.preventDefault(); $$('.filter-tab').find(tab => tab.dataset.filter === 'all').click(); $('#collection-grid').scrollIntoView({ behavior:reducedMotion ? 'auto' : 'smooth', block:'start' }); });
+      let cartCount = 0; const countNode = $('[data-cart-count]'), cartTrigger = $('[data-cart-trigger]'), notice = $('#cartNotice'); let noticeTimer;
+      function addToCart(productName) { cartCount += 1; countNode.textContent = String(cartCount); cartTrigger.setAttribute('aria-label', `Shopping cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`); notice.textContent = `${productName} added to your bag.`; notice.classList.remove('opacity-0','translate-y-4'); clearTimeout(noticeTimer); noticeTimer = setTimeout(() => notice.classList.add('opacity-0','translate-y-4'), 2200); }
+      $$('[data-add]').forEach(button => button.addEventListener('click', () => addToCart(button.closest('.product-card').dataset.name)));
+      const modal = $('#quickViewModal'), closeModal = $('#closeQuickView'); let activeProduct = null; const descriptions = { 'hybrid-derby':'Hand-finished full-grain leather derby engineered with a sporty performance sole.','tech-loafer':'Classic suede loafer upgraded with an ultra-light contemporary lug sole.','kinetic-brogue':'Wingtip-inspired brogue upper fused with a responsive running outsole.' };
+      function openQuickView(card) { activeProduct = card; $('#quickViewTitle').textContent = card.dataset.name; $('#quickViewDescription').textContent = descriptions[card.dataset.productId] || ''; $('#quickViewPrice').textContent = `$${card.dataset.price}`; modal.classList.remove('hidden'); modal.classList.add('flex'); closeModal.focus(); document.body.style.overflow = 'hidden'; }
+      function dismissQuickView() { modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; activeProduct = null; }
+      $$('[data-quick-view]').forEach(button => button.addEventListener('click', () => openQuickView(button.closest('.product-card')))); closeModal.addEventListener('click', dismissQuickView); modal.addEventListener('click', event => { if (event.target === modal) dismissQuickView(); }); document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.classList.contains('hidden')) dismissQuickView(); }); $('#quickViewAdd').addEventListener('click', () => { if (activeProduct) addToCart(activeProduct.dataset.name); dismissQuickView(); });
+      $('[data-search-trigger]').addEventListener('click', () => { $('#collection').scrollIntoView({ behavior:reducedMotion ? 'auto' : 'smooth' }); });
+      $('[data-wishlist]').addEventListener('click', () => { notice.textContent = 'Wishlist is ready for your next favourite.'; notice.classList.remove('opacity-0','translate-y-4'); clearTimeout(noticeTimer); noticeTimer = setTimeout(() => notice.classList.add('opacity-0','translate-y-4'), 2200); });
+      cartTrigger.addEventListener('click', () => { notice.textContent = cartCount ? `Your bag contains ${cartCount} ${cartCount === 1 ? 'item' : 'items'}.` : 'Your bag is currently empty.'; notice.classList.remove('opacity-0','translate-y-4'); clearTimeout(noticeTimer); noticeTimer = setTimeout(() => notice.classList.add('opacity-0','translate-y-4'), 2200); });
+      $('#newsletterForm').addEventListener('submit', event => { event.preventDefault(); $('#newsletterMessage').textContent = 'Thank you — you are on the AURA list.'; event.currentTarget.reset(); });
+    });
+  </script>
 </body>
 </html>
